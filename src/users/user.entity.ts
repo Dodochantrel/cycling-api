@@ -1,3 +1,4 @@
+import { Role } from 'src/roles/role.enum';
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn, Index } from 'typeorm';
 
 @Entity()
@@ -8,6 +9,9 @@ export class User {
   @Index({ unique: true })
   @Column({ unique: true })
   email: string;
+
+  @Column({ type: 'enum', enum: Role, array: true, default: [Role.User] })
+  roles: Role[];
 
   @Column()
   password: string;

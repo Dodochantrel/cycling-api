@@ -12,6 +12,9 @@ import { UsersService } from './users/users.service';
 import { User } from './users/user.entity';
 import { PassportModule } from '@nestjs/passport';
 import { JwtStrategy } from './auth/jwt.strategy';
+import { APP_GUARD } from '@nestjs/core';
+import { AuthGuard } from './auth/auth.guard';
+import { RolesGuard } from './roles/roles.guard';
 
 @Module({
   imports: [
@@ -33,6 +36,19 @@ import { JwtStrategy } from './auth/jwt.strategy';
     }),
   ],
   controllers: [AthletesController, AuthController],
-  providers: [AthletesService, AuthService, UsersService, JwtStrategy],
+  providers: [
+    AthletesService,
+    AuthService,
+    UsersService,
+    JwtStrategy,
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard,
+    },
+  ],
 })
 export class AppModule {}

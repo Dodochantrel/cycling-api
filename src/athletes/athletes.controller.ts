@@ -1,7 +1,6 @@
 import { Controller, Get, Post, Param, Body, Query, Patch, Delete } from '@nestjs/common';
 import { AthletesService } from './athletes.service';
 import { CreateAthleteDto } from './dto/create-athlete.dto';
-import { Athlete } from './athlete.entity';
 import { PageQuery } from 'src/pagination/page-query';
 import { UpdateAthleteDto } from './dto/update-athlete.dto';
 import { PaginatedResponse } from 'src/pagination/paginated-response';
