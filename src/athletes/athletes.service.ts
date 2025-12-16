@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Athlete } from './athlete.entity';
@@ -7,6 +7,7 @@ import { PageQuery } from 'src/pagination/page-query';
 import { UpdateAthleteDto } from './dto/update-athlete.dto';
 import { PaginatedResponse } from 'src/pagination/paginated-response';
 import { AthleteDto, toAthleteDto, toAthleteDtoArray } from './dto/athlete.dto';
+import { isValidUUID } from 'src/utils/check-valid-uuid';
 
 @Injectable()
 export class AthletesService {
@@ -35,6 +36,10 @@ export class AthletesService {
   }
 
   async findOne(id: string): Promise<AthleteDto> {
+    // Check if it's a valid UUID could be done here
+    if (!isValidUUID(id)) {
+      throw new BadRequestException('Invalid UUID format');
+    }
     const entity = await this.repo.findOne({ where: { id } });
     if (!entity) throw new NotFoundException('Athlete not found');
     return toAthleteDto(entity);

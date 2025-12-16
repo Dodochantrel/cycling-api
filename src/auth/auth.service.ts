@@ -57,7 +57,7 @@ export class AuthService {
   }
 
   private signAccessToken(sub: string, email: string) {
-    const expiresIn = Number(this.config.getOrThrow('JWT_EXPIRES_IN'));
+    const expiresIn = this.config.getOrThrow('JWT_EXPIRES_IN') as unknown as any;
     return this.jwtService.signAsync(
       { sub, email },
       {

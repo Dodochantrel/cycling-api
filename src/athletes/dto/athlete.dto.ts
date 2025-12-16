@@ -12,7 +12,13 @@ export class AthleteDto {
   lastName: string;
 
   @ApiProperty({ type: String, format: 'date-time' })
-  dateOfBirth: Date;
+  dateOfBirth: string;
+
+  @ApiProperty({ type: String, format: 'date-time' })
+  updatedAt: string;
+
+  @ApiProperty({ type: String, format: 'date-time' })
+  createdAt: string;
 }
 
 export function toAthleteDto(entity: Athlete): AthleteDto {
@@ -20,7 +26,9 @@ export function toAthleteDto(entity: Athlete): AthleteDto {
     id: entity.id,
     firstName: entity.firstName,
     lastName: entity.lastName,
-    dateOfBirth: entity.dateOfBirth,
+    dateOfBirth: entity.dateOfBirth.toISOString(),
+    updatedAt: entity.updatedAt.toISOString(),
+    createdAt: entity.createdAt.toISOString(),
   };
 }
 
